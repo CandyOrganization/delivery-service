@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from config import get_settings
 from db.db import close_db
+from dependencies import get_http_client
 from exceptions import DeliveryServiceError, handle_delivery_service_error
 from routers import api_router
 
@@ -20,6 +21,7 @@ app = FastAPI(
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     yield
+    await get_http_client().aclose()
     await close_db()
 
 
