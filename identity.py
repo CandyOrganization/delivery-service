@@ -57,7 +57,9 @@ def _parse_optional_uuid(value: str | None, header: str) -> UUID | None:
     try:
         return UUID(value)
     except ValueError as exc:
-        raise UnauthorizedError(f"Заголовок {header} содержит некорректный UUID") from exc
+        raise UnauthorizedError(
+            f"Заголовок {header} содержит некорректный UUID"
+        ) from exc
 
 
 def _parse_role(value: str | None) -> UserRole:

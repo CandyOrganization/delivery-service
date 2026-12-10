@@ -85,7 +85,9 @@ def upgrade() -> None:
             ondelete="RESTRICT",
         ),
         sa.PrimaryKeyConstraint("id", name=op.f("pk_vehicle_models")),
-        sa.UniqueConstraint("brand_id", "name", name=op.f("uq_vehicle_models_brand_name")),
+        sa.UniqueConstraint(
+            "brand_id", "name", name=op.f("uq_vehicle_models_brand_name")
+        ),
     )
     op.create_table(
         "transport_vehicles",
@@ -233,8 +235,12 @@ def downgrade() -> None:
     op.drop_index("ix_cargos_loading_date", table_name="cargos")
     op.drop_index(op.f("ix_cargos_driver_id"), table_name="cargos")
     op.drop_table("cargos")
-    op.drop_index(op.f("ix_transport_vehicles_model_id"), table_name="transport_vehicles")
-    op.drop_index(op.f("ix_transport_vehicles_employee_id"), table_name="transport_vehicles")
+    op.drop_index(
+        op.f("ix_transport_vehicles_model_id"), table_name="transport_vehicles"
+    )
+    op.drop_index(
+        op.f("ix_transport_vehicles_employee_id"), table_name="transport_vehicles"
+    )
     op.drop_table("transport_vehicles")
     op.drop_table("vehicle_models")
     op.drop_table("vehicle_brands")
