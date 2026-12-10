@@ -1,0 +1,8 @@
+Alembic manages the `delivery_db` schema.
+
+    alembic revision --autogenerate -m "describe change"
+    alembic upgrade head
+
+The URL comes from `config.Settings` (environment variables or `.env`), so it is
+never stored in `alembic.ini`. Migrations are written from scratch: the EF Core
+migration history of the monolith is not carried over and no data is imported.
