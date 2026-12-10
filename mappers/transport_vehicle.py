@@ -28,10 +28,12 @@ def format_vehicle_display_name(
 
 def to_transport_vehicle(
     request: TransportVehicleCreate,
-    company_id: UUID,
+    vehicle_id: UUID,
     employee_id: UUID,
+    company_id: UUID,
 ) -> TransportVehicle:
     return TransportVehicle(
+        id=vehicle_id,
         registration_number=request.registration_number.strip(),
         capacity=Decimal(str(request.capacity)),
         employee_id=employee_id,
